@@ -1,9 +1,27 @@
 document.getElementById("registerForm")
-.addEventListener("submit", function(event){
+.addEventListener("submit", async function(event){
 
     event.preventDefault();
 
-    document.getElementById("message")
-    .innerText = "Form Submitted Successfully";
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        college: document.getElementById("college").value
+    };
 
+    const response = await fetch(
+        "http://localhost:3000/register",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        }
+    );
+
+    const result = await response.json();
+
+    document.getElementById("message").innerText =
+        result.message;
 });
